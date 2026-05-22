@@ -1,0 +1,1508 @@
+bash
+
+cat > /mnt/user-data/outputs/medicare_hospital.html << 'HTMLEOF'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediCare Multi-Speciality Hospital</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --blue:#1a6eb5;--blue-dark:#0d4a80;--blue-light:#e8f4fd;--blue-mid:#3b8fd4;
+  --green:#2eab7a;--green-dark:#1d7a56;--green-light:#e8f8f2;
+  --white:#ffffff;--off-white:#f7fafc;--text:#1a2332;--muted:#5a6a7e;--border:#dde5ed;
+  --font-head:'Playfair Display',serif;--font-body:'DM Sans',sans-serif;
+}
+body{font-family:var(--font-body);color:var(--text);background:#fff;line-height:1.6}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:var(--font-body)}
+img{max-width:100%}
+.page{display:none}
+.page.active{display:block}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,0.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);transition:box-shadow .3s}
+nav.scrolled{box-shadow:0 2px 20px rgba(0,0,0,0.08)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--font-head);font-size:22px;font-weight:700;color:var(--blue-dark)}
+.logo-mark{width:40px;height:40px;background:linear-gradient(135deg,var(--blue),var(--green));border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;font-weight:700}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-links a{padding:8px 14px;border-radius:8px;font-size:14px;font-weight:500;color:var(--muted);transition:all .2s;cursor:pointer}
+.nav-links a:hover,.nav-links a.active{color:var(--blue);background:var(--blue-light)}
+.nav-cta{background:var(--blue);color:#fff;padding:10px 20px;border-radius:8px;font-size:14px;font-weight:600;border:none;transition:all .2s}
+.nav-cta:hover{background:var(--blue-dark);transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:4px}
+.hamburger span{display:block;width:24px;height:2px;background:var(--text);border-radius:2px;transition:.3s}
+.mobile-menu{display:none;position:fixed;top:68px;left:0;right:0;background:#fff;border-bottom:1px solid var(--border);padding:16px;z-index:99;flex-direction:column;gap:4px}
+.mobile-menu.open{display:flex}
+.mobile-menu a{padding:12px 16px;border-radius:8px;font-weight:500;color:var(--muted);cursor:pointer}
+.mobile-menu a.active,.mobile-menu a:hover{color:var(--blue);background:var(--blue-light)}
+
+/* HERO */
+.hero{min-height:100vh;background:linear-gradient(135deg,#f0f7ff 0%,#e8f8f2 50%,#f0f7ff 100%);display:flex;align-items:center;position:relative;overflow:hidden;padding-top:68px}
+.hero::before{content:'';position:absolute;top:-100px;right:-150px;width:600px;height:600px;background:radial-gradient(circle,rgba(26,110,181,0.08) 0%,transparent 70%);border-radius:50%}
+.hero::after{content:'';position:absolute;bottom:-80px;left:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(46,171,122,0.07) 0%,transparent 70%);border-radius:50%}
+.hero-inner{max-width:1200px;margin:0 auto;padding:80px 24px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--border);padding:8px 16px;border-radius:100px;font-size:13px;font-weight:500;color:var(--blue);margin-bottom:24px;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+.hero-badge span{width:8px;height:8px;background:var(--green);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.7;transform:scale(1.3)}}
+.hero h1{font-family:var(--font-head);font-size:56px;line-height:1.1;color:var(--text);margin-bottom:20px}
+.hero h1 span{color:var(--blue)}
+.hero-sub{font-size:18px;color:var(--muted);margin-bottom:36px;max-width:480px;line-height:1.7}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn-primary{background:var(--blue);color:#fff;padding:14px 28px;border-radius:10px;font-weight:600;font-size:15px;border:none;transition:all .25s;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.btn-primary:hover{background:var(--blue-dark);transform:translateY(-2px);box-shadow:0 8px 20px rgba(26,110,181,0.3)}
+.btn-secondary{background:#fff;color:var(--blue);padding:14px 28px;border-radius:10px;font-weight:600;font-size:15px;border:2px solid var(--blue);transition:all .25s;cursor:pointer}
+.btn-secondary:hover{background:var(--blue-light)}
+.hero-visual{position:relative}
+.hero-card{background:#fff;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,0.12);padding:32px;position:relative;overflow:hidden}
+.hero-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--blue),var(--green))}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+.hstat{background:var(--off-white);border-radius:12px;padding:16px;text-align:center}
+.hstat-num{font-family:var(--font-head);font-size:32px;font-weight:700;color:var(--blue);display:block}
+.hstat-label{font-size:12px;color:var(--muted);font-weight:500}
+.hero-emerg{background:linear-gradient(135deg,#fff5f5,#fff0f5);border:1px solid #fecaca;border-radius:12px;padding:16px;display:flex;align-items:center;gap:12px}
+.emerg-icon{width:44px;height:44px;background:#ef4444;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;flex-shrink:0}
+
+/* EMERGENCY BANNER */
+.emerg-banner{background:linear-gradient(90deg,#dc2626,#ef4444);color:#fff;padding:16px 24px;text-align:center;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+
+/* SECTIONS */
+.section-label{font-size:13px;font-weight:600;color:var(--green);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.section-title{font-family:var(--font-head);font-size:40px;color:var(--text);margin-bottom:16px}
+.section-sub{font-size:16px;color:var(--muted);max-width:540px;line-height:1.7}
+
+/* HIGHLIGHTS */
+.highlights{padding:70px 24px;background:#fff}
+.highlights-inner{max-width:1200px;margin:0 auto}
+.hi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-top:48px}
+.hi-card{background:var(--off-white);border-radius:16px;padding:28px 24px;transition:all .3s;border:1px solid transparent;text-align:center}
+.hi-card:hover{background:#fff;border-color:var(--blue);transform:translateY(-4px);box-shadow:0 12px 32px rgba(26,110,181,0.1)}
+.hi-icon{width:60px;height:60px;margin:0 auto 16px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px}
+.hi-icon.blue{background:var(--blue-light)}
+.hi-icon.green{background:var(--green-light)}
+.hi-title{font-weight:600;font-size:15px;color:var(--text);margin-bottom:6px}
+.hi-desc{font-size:13px;color:var(--muted)}
+
+/* ABOUT */
+.about-section{padding:80px 24px;background:var(--off-white)}
+.about-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-img{background:linear-gradient(135deg,var(--blue-light),var(--green-light));border-radius:20px;height:460px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.values-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.value-item{display:flex;align-items:flex-start;gap:10px;background:#fff;padding:14px;border-radius:10px}
+.value-dot{width:8px;height:8px;border-radius:50%;background:var(--green);margin-top:6px;flex-shrink:0}
+.value-item strong{font-size:14px;display:block;margin-bottom:2px}
+.value-item p{font-size:12px;color:var(--muted)}
+
+/* DEPARTMENTS */
+.depts{padding:80px 24px;background:#fff}
+.depts-inner{max-width:1200px;margin:0 auto}
+.dept-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:48px}
+.dept-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:28px;transition:all .3s;cursor:pointer}
+.dept-card:hover{border-color:var(--blue);box-shadow:0 8px 24px rgba(26,110,181,0.1);transform:translateY(-3px)}
+.dept-icon{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:16px}
+.dept-card h3{font-family:var(--font-head);font-size:20px;margin-bottom:8px}
+.dept-card p{font-size:13px;color:var(--muted);line-height:1.7}
+.dept-tag{display:inline-block;margin-top:12px;font-size:12px;font-weight:600;color:var(--blue);background:var(--blue-light);padding:4px 10px;border-radius:100px}
+
+/* DOCTORS */
+.doctors{padding:80px 24px;background:var(--off-white)}
+.doctors-inner{max-width:1200px;margin:0 auto}
+.doc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:48px}
+.doc-card{background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--border);transition:all .3s}
+.doc-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,0.08)}
+.doc-avatar{height:200px;display:flex;align-items:center;justify-content:center;font-size:80px;position:relative}
+.doc-body{padding:20px}
+.doc-name{font-family:var(--font-head);font-size:20px;margin-bottom:4px}
+.doc-spec{font-size:13px;color:var(--blue);font-weight:600;margin-bottom:10px}
+.doc-meta{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:4px;margin-bottom:14px}
+.doc-meta span{display:flex;align-items:center;gap:6px}
+.doc-timing{font-size:12px;font-weight:600;color:var(--green);background:var(--green-light);padding:6px 12px;border-radius:6px;display:inline-block;margin-bottom:14px}
+.doc-btn{width:100%;background:var(--blue-light);color:var(--blue);border:none;padding:10px;border-radius:8px;font-weight:600;font-size:13px;transition:all .2s;cursor:pointer}
+.doc-btn:hover{background:var(--blue);color:#fff}
+
+/* APPOINTMENT */
+.appt{padding:80px 24px;background:#fff}
+.appt-inner{max-width:900px;margin:0 auto}
+.appt-form{background:var(--off-white);border-radius:20px;padding:40px;border:1px solid var(--border);margin-top:40px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
+.form-group{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+.form-group label{font-size:13px;font-weight:600;color:var(--text)}
+.form-group input,.form-group select,.form-group textarea{padding:12px 16px;border:1.5px solid var(--border);border-radius:10px;font-family:var(--font-body);font-size:14px;color:var(--text);background:#fff;transition:border-color .2s;outline:none}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--blue)}
+.form-group input.error,.form-group select.error,.form-group textarea.error{border-color:#ef4444}
+.error-msg{font-size:12px;color:#ef4444;margin-top:4px}
+.form-group textarea{height:100px;resize:vertical}
+.success-box{background:var(--green-light);border:1px solid var(--green);border-radius:12px;padding:24px;text-align:center;margin-top:20px}
+.success-box h3{color:var(--green-dark);font-family:var(--font-head);font-size:22px;margin-bottom:8px}
+.success-box p{color:var(--green-dark);font-size:14px}
+
+/* FACILITIES */
+.facilities{padding:80px 24px;background:var(--off-white)}
+.facilities-inner{max-width:1200px;margin:0 auto}
+.fac-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:48px}
+.fac-card{background:#fff;border-radius:16px;padding:28px;border:1px solid var(--border);transition:all .3s;text-align:center}
+.fac-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,0.08)}
+.fac-icon{font-size:40px;margin-bottom:14px}
+.fac-card h3{font-size:16px;font-weight:600;margin-bottom:8px}
+.fac-card p{font-size:13px;color:var(--muted)}
+
+/* TESTIMONIALS */
+.testimonials{padding:80px 24px;background:linear-gradient(135deg,var(--blue-dark),#1a4a7a)}
+.testimonials-inner{max-width:1000px;margin:0 auto;text-align:center}
+.testimonials .section-label{color:rgba(255,255,255,0.7)}
+.testimonials .section-title{color:#fff}
+.testi-slider{position:relative;margin-top:48px}
+.testi-card{background:rgba(255,255,255,0.1);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.15);border-radius:20px;padding:36px;display:none}
+.testi-card.active{display:block}
+.testi-text{font-size:18px;color:#fff;line-height:1.8;font-style:italic;margin-bottom:24px}
+.testi-author{display:flex;align-items:center;justify-content:center;gap:14px}
+.testi-avatar{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:rgba(255,255,255,0.2)}
+.testi-name{font-weight:600;color:#fff;font-size:15px;text-align:left}
+.testi-role{font-size:13px;color:rgba(255,255,255,0.7);text-align:left}
+.testi-dots{display:flex;justify-content:center;gap:8px;margin-top:24px}
+.testi-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.3);border:none;cursor:pointer;transition:.2s}
+.testi-dot.active{background:#fff;width:24px;border-radius:4px}
+
+/* STATS */
+.stats-section{padding:70px 24px;background:#fff}
+.stats-inner{max-width:1100px;margin:0 auto}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:48px}
+.stat-card{text-align:center;padding:32px 20px;border-radius:16px;background:var(--off-white)}
+.stat-num{font-family:var(--font-head);font-size:48px;font-weight:700;color:var(--blue);display:block}
+.stat-label{font-size:14px;color:var(--muted);font-weight:500;margin-top:6px}
+
+/* FAQ */
+.faq-list{margin-top:24px;display:flex;flex-direction:column;gap:12px}
+.faq-item{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.faq-q{width:100%;background:none;border:none;padding:18px 24px;text-align:left;font-size:15px;font-weight:600;color:var(--text);display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-family:var(--font-body)}
+.faq-q:hover{color:var(--blue)}
+.faq-arrow{transition:transform .3s;font-size:18px;color:var(--blue)}
+.faq-item.open .faq-arrow{transform:rotate(180deg)}
+.faq-a{padding:0 24px;max-height:0;overflow:hidden;transition:all .3s;font-size:14px;color:var(--muted);line-height:1.7}
+.faq-item.open .faq-a{padding:0 24px 18px;max-height:200px}
+
+/* CONTACT */
+.contact{padding:80px 24px;background:#fff}
+.contact-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.contact-item{display:flex;align-items:flex-start;gap:14px;margin-bottom:20px}
+.contact-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.contact-icon.blue{background:var(--blue-light)}
+.contact-icon.green{background:var(--green-light)}
+.contact-icon.red{background:#fef2f2}
+.contact-label{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.contact-value{font-size:15px;font-weight:500;color:var(--text)}
+.map-placeholder{background:linear-gradient(135deg,var(--blue-light),var(--green-light));border-radius:16px;height:220px;display:flex;align-items:center;justify-content:center;margin-top:20px;border:1px solid var(--border);flex-direction:column;gap:8px}
+.social-links{display:flex;gap:12px;margin-top:24px}
+.social-btn{width:40px;height:40px;border-radius:10px;background:var(--off-white);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:18px;transition:all .2s;cursor:pointer}
+.social-btn:hover{background:var(--blue);border-color:var(--blue)}
+
+/* FOOTER */
+footer{background:#0d2137;color:#fff;padding:60px 24px 30px}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px}
+.footer-desc{font-size:13px;color:#8899aa;line-height:1.7;margin-bottom:20px}
+.footer-emerg{background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.3);border-radius:10px;padding:14px 16px}
+.footer-emerg p{font-size:12px;color:#fca5a5;margin-bottom:4px}
+.footer-emerg strong{font-size:18px;color:#f87171}
+.footer-col h4{font-size:14px;font-weight:700;color:#fff;margin-bottom:16px;text-transform:uppercase;letter-spacing:1px}
+.footer-col a{display:block;font-size:13px;color:#8899aa;padding:4px 0;transition:.2s;cursor:pointer}
+.footer-col a:hover{color:var(--blue-mid)}
+.footer-bottom{border-top:1px solid #1e3347;padding-top:24px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#6688aa;flex-wrap:wrap;gap:8px}
+
+/* SEARCH */
+.search-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);z-index:200;align-items:flex-start;justify-content:center;padding-top:100px}
+.search-overlay.open{display:flex}
+.search-box{background:#fff;border-radius:16px;padding:24px;width:90%;max-width:560px;box-shadow:0 20px 60px rgba(0,0,0,0.2)}
+.search-input-wrap{display:flex;gap:10px;margin-bottom:16px}
+.search-input-wrap input{flex:1;padding:12px 16px;border:2px solid var(--blue);border-radius:10px;font-size:15px;outline:none;font-family:var(--font-body)}
+.search-close{background:var(--off-white);border:1px solid var(--border);border-radius:10px;width:44px;height:44px;font-size:20px;cursor:pointer}
+.search-results{display:flex;flex-direction:column;gap:8px}
+.search-result-item{padding:12px 14px;border-radius:8px;background:var(--off-white);cursor:pointer;font-size:14px;color:var(--text);transition:.2s}
+.search-result-item:hover{background:var(--blue-light);color:var(--blue)}
+
+/* LOADING */
+.loading-screen{position:fixed;top:0;left:0;right:0;bottom:0;background:#fff;display:flex;align-items:center;justify-content:center;z-index:999;flex-direction:column;gap:20px;transition:opacity .5s}
+.loading-screen.done{opacity:0;pointer-events:none}
+.loading-logo{font-family:var(--font-head);font-size:36px;color:var(--blue-dark)}
+.loading-bar{width:200px;height:3px;background:#eee;border-radius:2px;overflow:hidden}
+.loading-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--green));border-radius:2px;animation:load 1.5s ease-out forwards}
+@keyframes load{from{width:0}to{width:100%}}
+
+/* SCROLL ANIMATIONS */
+.fade-in{opacity:0;transform:translateY(30px);transition:all .6s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+
+/* DARK TOGGLE */
+.dark-toggle{background:none;border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:16px;cursor:pointer;color:var(--text);transition:.2s}
+.dark-toggle:hover{background:var(--off-white)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .stats-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .hero-inner{grid-template-columns:1fr;gap:32px;padding:40px 20px}
+  .hero h1{font-size:36px}
+  .hero-visual{display:none}
+  .about-inner{grid-template-columns:1fr}
+  .about-img{height:280px}
+  .form-row{grid-template-columns:1fr}
+  .contact-inner{grid-template-columns:1fr}
+  .nav-links,.nav-cta,.dark-toggle{display:none}
+  .hamburger{display:flex}
+  .values-grid{grid-template-columns:1fr}
+  .section-title{font-size:30px}
+}
+@media(max-width:480px){
+  .footer-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .appt-form{padding:24px 16px}
+}
+
+/* DARK MODE */
+body.dark{background:#0d1a2a;color:#e0e8f0}
+body.dark nav{background:rgba(13,26,42,0.97);border-bottom-color:#1e3347}
+body.dark .section-title{color:#e0e8f0}
+body.dark .hi-card{background:#0d2137;border-color:#1e3347}
+body.dark .hi-card:hover{background:#1e3347}
+body.dark .dept-card{background:#0d2137;border-color:#1e3347;color:#e0e8f0}
+body.dark .dept-card p{color:#8899aa}
+body.dark .dept-card:hover{border-color:var(--blue)}
+body.dark .doc-card{background:#0d2137;border-color:#1e3347}
+body.dark .doc-name{color:#e0e8f0}
+body.dark .appt-form{background:#0d2137;border-color:#1e3347}
+body.dark .form-group input,body.dark .form-group select,body.dark .form-group textarea{background:#1e3347;border-color:#2a4560;color:#e0e8f0}
+body.dark .fac-card{background:#0d2137;border-color:#1e3347;color:#e0e8f0}
+body.dark .fac-card p{color:#8899aa}
+body.dark .faq-item{background:#0d2137;border-color:#1e3347}
+body.dark .faq-q{color:#e0e8f0}
+body.dark .stat-card{background:#0d2137}
+body.dark .value-item{background:#0d2137;color:#e0e8f0}
+body.dark .value-item p{color:#8899aa}
+body.dark .about-section{background:#0b1520}
+body.dark .logo{color:#90c4f4}
+body.dark .contact-value{color:#e0e8f0}
+body.dark .contact-info h2{color:#e0e8f0}
+body.dark .search-box{background:#0d2137}
+body.dark .search-input-wrap input{background:#1e3347;color:#e0e8f0}
+body.dark .search-result-item{background:#1e3347;color:#e0e8f0}
+body.dark .hero-card{background:#0d2137}
+body.dark .hstat{background:#1e3347}
+body.dark .hero-emerg{background:#1a0a0a;border-color:#7f1d1d}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     LOADING SCREEN
+══════════════════════════════════════ -->
+<div class="loading-screen" id="loader">
+  <div class="loading-logo">🏥 MediCare Hospital</div>
+  <div class="loading-bar"><div class="loading-fill"></div></div>
+  <p style="color:#8899aa;font-size:14px">Your Health, Our Priority</p>
+</div>
+
+<!-- ══════════════════════════════════════
+     SEARCH OVERLAY
+══════════════════════════════════════ -->
+<div class="search-overlay" id="searchOverlay" onclick="closeSearch(event)">
+  <div class="search-box">
+    <div class="search-input-wrap">
+      <input type="text" id="searchInput" placeholder="Search doctors, departments, services..." oninput="doSearch(this.value)">
+      <button class="search-close" onclick="toggleSearch()">✕</button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     NAVIGATION
+══════════════════════════════════════ -->
+<nav id="mainNav">
+  <div class="nav-inner">
+    <div class="logo" style="cursor:pointer" onclick="goPage('home')">
+      <div class="logo-mark">M</div>
+      MediCare Hospital
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a onclick="goPage('home')" class="active" id="nav-home">Home</a>
+      <a onclick="goPage('about')" id="nav-about">About</a>
+      <a onclick="goPage('departments')" id="nav-departments">Departments</a>
+      <a onclick="goPage('doctors')" id="nav-doctors">Doctors</a>
+      <a onclick="goPage('facilities')" id="nav-facilities">Facilities</a>
+      <a onclick="goPage('contact')" id="nav-contact">Contact</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <button class="dark-toggle" onclick="toggleDark()" id="darkBtn" title="Toggle dark mode">🌙</button>
+      <button class="dark-toggle" style="font-size:14px" onclick="toggleSearch()">🔍</button>
+      <button class="nav-cta" onclick="goPage('appointment')">📅 Book Appointment</button>
+      <button class="hamburger" onclick="toggleMobile()" id="hamburger">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a onclick="goPage('home');toggleMobile()" id="mob-home">🏠 Home</a>
+  <a onclick="goPage('about');toggleMobile()" id="mob-about">🏥 About</a>
+  <a onclick="goPage('departments');toggleMobile()" id="mob-departments">🩺 Departments</a>
+  <a onclick="goPage('doctors');toggleMobile()" id="mob-doctors">👨‍⚕️ Doctors</a>
+  <a onclick="goPage('facilities');toggleMobile()" id="mob-facilities">🔬 Facilities</a>
+  <a onclick="goPage('contact');toggleMobile()" id="mob-contact">📍 Contact</a>
+  <button class="btn-primary" style="margin-top:8px;justify-content:center" onclick="goPage('appointment');toggleMobile()">📅 Book Appointment</button>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     PAGE: HOME
+══════════════════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="hero-badge"><span></span> NABH &amp; JCI Accredited Hospital</div>
+        <h1>Your Health Is Our <span>Greatest</span> Priority</h1>
+        <p class="hero-sub">MediCare Multi-Speciality Hospital — delivering world-class healthcare with compassion, precision, and 24/7 dedication to your wellbeing.</p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="goPage('appointment')">📅 Book Appointment</button>
+          <button class="btn-secondary" onclick="goPage('departments')">Our Services →</button>
+        </div>
+        <div style="display:flex;gap:32px;margin-top:36px;flex-wrap:wrap">
+          <div style="text-align:center">
+            <div style="font-family:var(--font-head);font-size:28px;font-weight:700;color:var(--blue)" class="counter" data-target="15000" data-suffix="K+">0</div>
+            <div style="font-size:12px;color:var(--muted)">Patients Treated</div>
+          </div>
+          <div style="text-align:center">
+            <div style="font-family:var(--font-head);font-size:28px;font-weight:700;color:var(--green)" class="counter" data-target="120" data-suffix="+">0</div>
+            <div style="font-size:12px;color:var(--muted)">Expert Doctors</div>
+          </div>
+          <div style="text-align:center">
+            <div style="font-family:var(--font-head);font-size:28px;font-weight:700;color:var(--blue)" class="counter" data-target="25" data-suffix="+">0</div>
+            <div style="font-size:12px;color:var(--muted)">Specialities</div>
+          </div>
+          <div style="text-align:center">
+            <div style="font-family:var(--font-head);font-size:28px;font-weight:700;color:var(--green)" class="counter" data-target="20" data-suffix=" Yrs">0</div>
+            <div style="font-size:12px;color:var(--muted)">Experience</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card">
+          <div class="hero-stats">
+            <div class="hstat"><span class="hstat-num">98%</span><span class="hstat-label">Patient Satisfaction</span></div>
+            <div class="hstat"><span class="hstat-num">24/7</span><span class="hstat-label">Emergency Care</span></div>
+            <div class="hstat"><span class="hstat-num">500+</span><span class="hstat-label">Beds Available</span></div>
+            <div class="hstat"><span class="hstat-num">Top 10</span><span class="hstat-label">Hospital in Region</span></div>
+          </div>
+          <div class="hero-emerg">
+            <div class="emerg-icon">🚨</div>
+            <div>
+              <div style="font-size:12px;color:var(--muted)">Emergency Helpline — Always Available</div>
+              <div style="font-size:20px;font-weight:700;color:#ef4444">+91 1800-MEDICARE</div>
+            </div>
+          </div>
+          <div style="margin-top:16px;background:var(--green-light);border-radius:10px;padding:14px;display:flex;align-items:center;gap:10px">
+            <span style="font-size:24px">🚑</span>
+            <div>
+              <div style="font-size:13px;font-weight:600;color:var(--green-dark)">Ambulance Service</div>
+              <div style="font-size:12px;color:var(--muted)">Average arrival: 12 minutes</div>
+            </div>
+            <div style="margin-left:auto;font-size:13px;font-weight:700;color:var(--green)">FREE</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EMERGENCY BANNER -->
+  <div class="emerg-banner">
+    🚨 24/7 Emergency Services &nbsp;|&nbsp; Call: <strong style="font-size:18px;margin:0 8px">+91 1800-MEDICARE</strong> &nbsp;|&nbsp; Ambulance: <strong style="font-size:18px;margin:0 8px">+91 99999-12345</strong> &nbsp;|&nbsp; 🏥 Walk-ins Welcome
+  </div>
+
+  <!-- HIGHLIGHTS -->
+  <section class="highlights">
+    <div class="highlights-inner">
+      <div class="section-label">Why Choose Us</div>
+      <h2 class="section-title">Excellence in Healthcare</h2>
+      <p class="section-sub">We combine cutting-edge medical technology with compassionate care to deliver outstanding patient outcomes across every speciality.</p>
+      <div class="hi-grid">
+        <div class="hi-card fade-in">
+          <div class="hi-icon blue">🏥</div>
+          <div class="hi-title">24/7 Emergency</div>
+          <div class="hi-desc">Round-the-clock emergency care with rapid response teams always ready to serve you</div>
+        </div>
+        <div class="hi-card fade-in">
+          <div class="hi-icon green">👨‍⚕️</div>
+          <div class="hi-title">Expert Doctors</div>
+          <div class="hi-desc">120+ experienced specialists and surgeons across all major medical disciplines</div>
+        </div>
+        <div class="hi-card fade-in">
+          <div class="hi-icon blue">🔬</div>
+          <div class="hi-title">Advanced Equipment</div>
+          <div class="hi-desc">State-of-the-art diagnostic and surgical technology for precision-driven care</div>
+        </div>
+        <div class="hi-card fade-in">
+          <div class="hi-icon green">🚑</div>
+          <div class="hi-title">Ambulance Facility</div>
+          <div class="hi-desc">Fleet of ALS ambulances available 24/7 citywide with trained paramedics</div>
+        </div>
+        <div class="hi-card fade-in">
+          <div class="hi-icon blue">💳</div>
+          <div class="hi-title">Cashless Insurance</div>
+          <div class="hi-desc">Empanelled with 200+ insurance providers for seamless cashless treatment</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRIEF ABOUT -->
+  <section class="about-section">
+    <div class="about-inner">
+      <div class="about-img fade-in">
+        <div style="text-align:center;padding:40px">
+          <div style="font-size:80px;margin-bottom:16px">🏥</div>
+          <h3 style="font-family:var(--font-head);font-size:24px;color:var(--blue-dark);margin-bottom:8px">MediCare Hospital</h3>
+          <p style="font-size:14px;color:var(--muted)">Established 2004 — Serving Rajasthan</p>
+        </div>
+        <div style="position:absolute;bottom:24px;left:24px;background:#fff;border-radius:12px;padding:14px 18px;box-shadow:0 8px 24px rgba(0,0,0,.1)">
+          <div style="font-size:11px;color:var(--muted);font-weight:600">NABH Accredited</div>
+          <div style="font-size:20px;font-weight:700;color:var(--green)">⭐ 5-Star Rated</div>
+        </div>
+        <div style="position:absolute;top:24px;right:24px;background:var(--blue);color:#fff;border-radius:12px;padding:14px 18px">
+          <div style="font-size:11px;opacity:.8">Since</div>
+          <div style="font-size:24px;font-weight:700">2004</div>
+        </div>
+      </div>
+      <div class="fade-in">
+        <div class="section-label">About MediCare</div>
+        <h2 class="section-title">Committed to Your Health for 20 Years</h2>
+        <p class="section-sub">MediCare Multi-Speciality Hospital has been a beacon of trust and healing in Rajasthan since 2004. With over 500 beds, 120 doctors, and 25 specialities, we provide comprehensive healthcare under one roof.</p>
+        <div class="values-grid">
+          <div class="value-item">
+            <div class="value-dot"></div>
+            <div><strong>Patient First</strong><p>Every decision centered on patient wellbeing</p></div>
+          </div>
+          <div class="value-item">
+            <div class="value-dot"></div>
+            <div><strong>Clinical Excellence</strong><p>Evidence-based medicine and best practices</p></div>
+          </div>
+          <div class="value-item">
+            <div class="value-dot"></div>
+            <div><strong>Innovation</strong><p>Continuously investing in latest technology</p></div>
+          </div>
+          <div class="value-item">
+            <div class="value-dot"></div>
+            <div><strong>Compassion</strong><p>Treating every patient with dignity and care</p></div>
+          </div>
+        </div>
+        <button class="btn-primary" style="margin-top:28px" onclick="goPage('about')">Learn More About Us →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <div class="testimonials-inner">
+      <div class="section-label">Patient Stories</div>
+      <h2 class="section-title">What Our Patients Say</h2>
+      <div class="testi-slider">
+        <div class="testi-card active">
+          <p class="testi-text">"The cardiac team at MediCare saved my life. From the moment I arrived with chest pain, every staff member was professional, calm, and extraordinarily skilled. I am forever grateful for the exceptional care I received."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">👨</div>
+            <div><div class="testi-name">Rajesh Kumar</div><div class="testi-role">Cardiac Patient, Jaipur</div></div>
+            <div style="margin-left:auto;font-size:20px">⭐⭐⭐⭐⭐</div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <p class="testi-text">"I delivered my twins here and the gynecology team was absolutely wonderful. The NICU care for my premature babies was world-class. Both boys are now perfectly healthy and thriving thanks to this amazing team!"</p>
+          <div class="testi-author">
+            <div class="testi-avatar">👩</div>
+            <div><div class="testi-name">Priya Sharma</div><div class="testi-role">Maternity Patient, Udaipur</div></div>
+            <div style="margin-left:auto;font-size:20px">⭐⭐⭐⭐⭐</div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <p class="testi-text">"After my knee replacement surgery, the orthopedic team and physiotherapists guided my recovery with incredible patience. I am back to walking normally after 15 years of pain. MediCare gave me my life back!"</p>
+          <div class="testi-author">
+            <div class="testi-avatar">👴</div>
+            <div><div class="testi-name">Mohan Lal Verma</div><div class="testi-role">Orthopedic Patient, Jodhpur</div></div>
+            <div style="margin-left:auto;font-size:20px">⭐⭐⭐⭐⭐</div>
+          </div>
+        </div>
+        <div class="testi-dots">
+          <button class="testi-dot active" onclick="setTesti(0)"></button>
+          <button class="testi-dot" onclick="setTesti(1)"></button>
+          <button class="testi-dot" onclick="setTesti(2)"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page-home -->
+
+
+<!-- ══════════════════════════════════════════════════════
+     PAGE: ABOUT
+══════════════════════════════════════════════════════ -->
+<div class="page" id="page-about">
+  <div style="padding-top:68px;background:linear-gradient(135deg,var(--blue-light),var(--green-light));text-align:center">
+    <div style="max-width:700px;margin:0 auto;padding:60px 24px">
+      <div class="section-label">Our Story</div>
+      <h1 class="section-title" style="font-family:var(--font-head)">About MediCare Hospital</h1>
+      <p class="section-sub" style="margin:0 auto">Two decades of healing, innovation, and compassionate care in the heart of Rajasthan.</p>
+    </div>
+  </div>
+
+  <!-- History -->
+  <section style="padding:80px 24px;background:#fff">
+    <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center" class="about-inner">
+      <div class="about-img fade-in">
+        <div style="text-align:center;padding:40px">
+          <div style="font-size:60px;margin-bottom:12px">🏥</div>
+          <h3 style="font-family:var(--font-head);font-size:22px;color:var(--blue-dark)">Established 2004</h3>
+          <p style="font-size:14px;color:var(--muted);margin-top:8px">20 Years of Excellence in Rajasthan</p>
+        </div>
+        <div style="position:absolute;bottom:24px;left:24px;background:#fff;padding:14px 18px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.1)">
+          <div style="font-size:11px;color:var(--muted)">Accreditations</div>
+          <div style="font-size:14px;font-weight:700;color:var(--green)">NABH • JCI • ISO 9001</div>
+        </div>
+      </div>
+      <div class="fade-in">
+        <div class="section-label">Our History</div>
+        <h2 class="section-title">A Legacy of Healing</h2>
+        <p style="color:var(--muted);line-height:1.8;margin-bottom:16px">Founded in 2004 by Dr. Arvind Mehta with a vision to bring world-class healthcare to Rajasthan, MediCare started as a 50-bed facility. Today, with 500+ beds across three buildings, we have grown to become the region's most trusted multi-speciality hospital.</p>
+        <p style="color:var(--muted);line-height:1.8;margin-bottom:28px">We have treated over 15,000 patients, performed 8,000+ surgeries, and trained generations of healthcare professionals. Our journey is defined by one constant: putting patients first, always.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div style="background:var(--blue-light);border-radius:12px;padding:16px">
+            <div style="font-family:var(--font-head);font-size:28px;color:var(--blue);font-weight:700">500+</div>
+            <div style="font-size:13px;color:var(--muted)">Hospital Beds</div>
+          </div>
+          <div style="background:var(--green-light);border-radius:12px;padding:16px">
+            <div style="font-family:var(--font-head);font-size:28px;color:var(--green-dark);font-weight:700">120+</div>
+            <div style="font-size:13px;color:var(--muted)">Expert Doctors</div>
+          </div>
+          <div style="background:var(--green-light);border-radius:12px;padding:16px">
+            <div style="font-family:var(--font-head);font-size:28px;color:var(--green-dark);font-weight:700">25</div>
+            <div style="font-size:13px;color:var(--muted)">Specialities</div>
+          </div>
+          <div style="background:var(--blue-light);border-radius:12px;padding:16px">
+            <div style="font-family:var(--font-head);font-size:28px;color:var(--blue);font-weight:700">15K+</div>
+            <div style="font-size:13px;color:var(--muted)">Patients Served</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission / Vision / Values -->
+  <section style="padding:70px 24px;background:var(--off-white)">
+    <div style="max-width:1100px;margin:0 auto">
+      <div style="text-align:center;margin-bottom:48px">
+        <div class="section-label">Our Core</div>
+        <h2 class="section-title">Mission, Vision &amp; Values</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px">
+        <div class="fade-in" style="background:#fff;border-radius:16px;padding:32px;border:1px solid var(--border)">
+          <div style="font-size:40px;margin-bottom:16px">🎯</div>
+          <h3 style="font-family:var(--font-head);font-size:22px;margin-bottom:12px;color:var(--blue-dark)">Our Mission</h3>
+          <p style="color:var(--muted);line-height:1.7;font-size:14px">To deliver compassionate, high-quality, and accessible healthcare services that improve the lives of patients and their families — with respect, integrity, and clinical excellence at every touchpoint.</p>
+        </div>
+        <div class="fade-in" style="background:#fff;border-radius:16px;padding:32px;border:1px solid var(--border)">
+          <div style="font-size:40px;margin-bottom:16px">👁️</div>
+          <h3 style="font-family:var(--font-head);font-size:22px;margin-bottom:12px;color:var(--green-dark)">Our Vision</h3>
+          <p style="color:var(--muted);line-height:1.7;font-size:14px">To be the most trusted and preferred healthcare institution in Rajasthan — recognized nationally for clinical outcomes, patient experience, and medical education, setting the benchmark for modern Indian healthcare.</p>
+        </div>
+        <div class="fade-in" style="background:#fff;border-radius:16px;padding:32px;border:1px solid var(--border)">
+          <div style="font-size:40px;margin-bottom:16px">💎</div>
+          <h3 style="font-family:var(--font-head);font-size:22px;margin-bottom:12px;color:var(--blue-dark)">Our Values</h3>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:10px">
+            <li style="font-size:14px;color:var(--muted);display:flex;gap:8px;align-items:center"><span style="color:var(--green);font-weight:700">✓</span> Compassion &amp; Empathy</li>
+            <li style="font-size:14px;color:var(--muted);display:flex;gap:8px;align-items:center"><span style="color:var(--green);font-weight:700">✓</span> Clinical Excellence</li>
+            <li style="font-size:14px;color:var(--muted);display:flex;gap:8px;align-items:center"><span style="color:var(--green);font-weight:700">✓</span> Integrity &amp; Ethics</li>
+            <li style="font-size:14px;color:var(--muted);display:flex;gap:8px;align-items:center"><span style="color:var(--green);font-weight:700">✓</span> Continuous Innovation</li>
+            <li style="font-size:14px;color:var(--muted);display:flex;gap:8px;align-items:center"><span style="color:var(--green);font-weight:700">✓</span> Community Service</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Infrastructure -->
+  <section style="padding:70px 24px;background:#fff">
+    <div style="max-width:1100px;margin:0 auto">
+      <div class="section-label">Infrastructure</div>
+      <h2 class="section-title">World-Class Facilities</h2>
+      <p class="section-sub" style="margin-bottom:40px">Our campus spans 5 acres with three specialized buildings, state-of-the-art equipment, and patient-centric design throughout every department.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px">
+        <div class="fade-in" style="background:var(--blue-light);border-radius:12px;padding:20px;text-align:center"><div style="font-size:32px;margin-bottom:8px">🏗️</div><div style="font-weight:600;font-size:15px;color:var(--blue-dark)">5-Acre Campus</div><div style="font-size:12px;color:var(--muted)">3 specialized buildings</div></div>
+        <div class="fade-in" style="background:var(--green-light);border-radius:12px;padding:20px;text-align:center"><div style="font-size:32px;margin-bottom:8px">🛏️</div><div style="font-weight:600;font-size:15px;color:var(--green-dark)">500+ Beds</div><div style="font-size:12px;color:var(--muted)">Including 80 ICU beds</div></div>
+        <div class="fade-in" style="background:var(--blue-light);border-radius:12px;padding:20px;text-align:center"><div style="font-size:32px;margin-bottom:8px">⚕️</div><div style="font-weight:600;font-size:15px;color:var(--blue-dark)">12 OT Suites</div><div style="font-size:12px;color:var(--muted)">Fully equipped theaters</div></div>
+        <div class="fade-in" style="background:var(--green-light);border-radius:12px;padding:20px;text-align:center"><div style="font-size:32px;margin-bottom:8px">🧲</div><div style="font-weight:600;font-size:15px;color:var(--green-dark)">3 Tesla MRI</div><div style="font-size:12px;color:var(--muted)">Latest imaging tech</div></div>
+        <div class="fade-in" style="background:var(--blue-light);border-radius:12px;padding:20px;text-align:center"><div style="font-size:32px;margin-bottom:8px">🚑</div><div style="font-weight:600;font-size:15px;color:var(--blue-dark)">8 Ambulances</div><div style="font-size:12px;color:var(--muted)">Advanced life support</div></div>
+      </div>
+    </div>
+  </section>
+</div><!-- /page-about -->
+
+
+<!-- ══════════════════════════════════════════════════════
+     PAGE: DEPARTMENTS
+══════════════════════════════════════════════════════ -->
+<div class="page" id="page-departments">
+  <div style="padding-top:68px;background:linear-gradient(135deg,var(--blue-light),var(--green-light));text-align:center">
+    <div style="max-width:700px;margin:0 auto;padding:60px 24px">
+      <div class="section-label">Medical Specialities</div>
+      <h1 class="section-title" style="font-family:var(--font-head)">Our Departments</h1>
+      <p class="section-sub" style="margin:0 auto">25 specialities, all under one roof — providing comprehensive multi-speciality care for every medical need.</p>
+    </div>
+  </div>
+  <section class="depts" style="padding-top:60px">
+    <div class="depts-inner">
+      <div class="dept-grid">
+        <div class="dept-card fade-in"><div class="dept-icon" style="background:#fef2f2">❤️</div><h3>Cardiology</h3><p>Comprehensive heart care including interventional cardiology, electrophysiology, echocardiography, angioplasty, bypass surgery, and cardiac rehabilitation programs.</p><span class="dept-tag">Dr. Suresh Agarwal</span></div>
+        <div class="dept-card fade-in"><div class="dept-icon" style="background:#f0f9ff">🧠</div><h3>Neurology</h3><p>Expert care for brain, spine, and nervous system conditions including stroke, epilepsy, Parkinson's disease, MS, neuro-surgery, and advanced neuro-imaging.</p><span class="dept-tag">Dr. Priya Nair</span></div>
+        <div class="dept-card fade-in"><div class="dept-icon" style="background:#f0fdf4">🦴</div><h3>Orthopedics</h3><p>Complete musculoskeletal care — joint replacements, sports injuries, spine surgery, arthroscopy, fracture management, and post-surgical physiotherapy programs.</p><span class="dept-tag">Dr. Ramesh Gupta</span></div>
+        <div class="dept-card fade-in"><div class="dept-icon" style="background:#fff7ed">👶</div><h3>Pediatrics</h3><p>Comprehensive child healthcare from newborn to adolescent — NICU, pediatric surgery, vaccination schedules, growth monitoring, and dedicated pediatric emergency services.</p><span class="dept-tag">Dr. Anita Singh</span></div>
+        <div class="dept-card fade-in"><div class="dept-icon" style="background:#fdf4ff">🌸</div><h3>Gynecology</h3><p>Complete women's health services — high-risk pregnancy, normal and C-section deliveries, laparoscopic surgeries, fertility treatments, and menopause management.</p><span class="dept-tag">Dr. Meera Joshi</span></div>
+        <div class="dept-card fade-in"><div class="dept-icon" style="background:#f0fdf4">🩺</div><h3>General Medicine</h3><p>Diagnosis and treatment of complex multi-system diseases, diabetes, hypertension, thyroid disorders, infectious diseases, and preventive health check-up programs.</p><span class="dept-tag">Dr. Vikram Shah</span></div>
+        <div class="dept-card fade-in"><div class="dept-icon" style="background:#fef2f2">🚨</div><h3>ICU &amp; Emergency</h3><p>24/7 Level-III trauma center with dedicated MICU, SICU, NICU, and CCU. Rapid response team, ventilator support, dialysis, and comprehensive multi-organ care.</p><span class="dept-tag">Dr. Ajay Verma</span></div>
+        <div class="dept-card fade-in"><div class="dept-icon" style="background:#f0f9ff">🔬</div><h3>Diagnostic Lab</h3><p>NABL-accredited laboratory offering 2000+ diagnostic tests — biochemistry, microbiology, pathology, haematology, molecular diagnostics, and convenient home sample collection.</p><span class="dept-tag">Dr. Ritu Saxena</span></div>
+        <div class="dept-card fade-in"><div class="dept-icon" style="background:#fff7ed">🩻</div><h3>Radiology</h3><p>Advanced imaging including 3T MRI, 128-slice CT scanner, Digital X-Ray, 4D Ultrasound, PET-CT scan, and interventional radiology procedures with AI-assisted reporting.</p><span class="dept-tag">Dr. Deepak Rao</span></div>
+        <div class="dept-card fade-in"><div class="dept-icon" style="background:#fdf4ff">🫁</div><h3>Pulmonology</h3><p>Respiratory care for asthma, COPD, sleep apnea, ILD, TB, and lung cancer — with spirometry, bronchoscopy, sleep study, and advanced pulmonary function labs.</p><span class="dept-tag">Dr. Sanjay Patel</span></div>
+        <div class="dept-card fade-in"><div class="dept-icon" style="background:#f0fdf4">🎗️</div><h3>Oncology</h3><p>Comprehensive cancer care — medical, surgical, and radiation oncology. Chemotherapy, immunotherapy, targeted therapy, bone marrow transplant, and palliative care services.</p><span class="dept-tag">Dr. Kavita Menon</span></div>
+        <div class="dept-card fade-in"><div class="dept-icon" style="background:#f0f9ff">👁️</div><h3>Ophthalmology</h3><p>Complete eye care including cataract surgery, LASIK, retina treatments, glaucoma management, cornea transplant, and specialized pediatric ophthalmology services.</p><span class="dept-tag">Dr. Anil Sharma</span></div>
+      </div>
+      <div style="text-align:center;margin-top:48px">
+        <p style="color:var(--muted);margin-bottom:16px">Ready to consult a specialist?</p>
+        <button class="btn-primary" onclick="goPage('appointment')">📅 Book Department Consultation</button>
+      </div>
+    </div>
+  </section>
+</div><!-- /page-departments -->
+
+
+<!-- ══════════════════════════════════════════════════════
+     PAGE: DOCTORS
+══════════════════════════════════════════════════════ -->
+<div class="page" id="page-doctors">
+  <div style="padding-top:68px;background:linear-gradient(135deg,var(--blue-light),var(--green-light));text-align:center">
+    <div style="max-width:700px;margin:0 auto;padding:60px 24px">
+      <div class="section-label">Our Medical Team</div>
+      <h1 class="section-title" style="font-family:var(--font-head)">Meet Our Doctors</h1>
+      <p class="section-sub" style="margin:0 auto">120+ highly qualified specialists committed to providing the best patient care with empathy, precision, and expertise.</p>
+    </div>
+  </div>
+  <section class="doctors" style="background:#fff;padding-top:60px">
+    <div class="doctors-inner">
+      <div class="doc-grid">
+        <div class="doc-card fade-in">
+          <div class="doc-avatar" style="background:linear-gradient(135deg,#fef2f2,#fee2e2)">👨‍⚕️</div>
+          <div class="doc-body">
+            <div class="doc-name">Dr. Suresh Agarwal</div>
+            <div class="doc-spec">Interventional Cardiology</div>
+            <div class="doc-meta">
+              <span>🎓 MD, DM Cardiology — AIIMS Delhi</span>
+              <span>⏱️ 22 Years Experience</span>
+              <span>🏆 Best Cardiologist Award 2022</span>
+            </div>
+            <div class="doc-timing">Mon–Sat: 9AM – 1PM</div>
+            <button class="doc-btn" onclick="goPage('appointment')">📅 Book Appointment</button>
+          </div>
+        </div>
+        <div class="doc-card fade-in">
+          <div class="doc-avatar" style="background:linear-gradient(135deg,#f0f9ff,#dbeafe)">👩‍⚕️</div>
+          <div class="doc-body">
+            <div class="doc-name">Dr. Priya Nair</div>
+            <div class="doc-spec">Neurology &amp; Stroke</div>
+            <div class="doc-meta">
+              <span>🎓 MD, DM Neurology — PGI Chandigarh</span>
+              <span>⏱️ 18 Years Experience</span>
+              <span>🏆 100+ Published Research Papers</span>
+            </div>
+            <div class="doc-timing">Mon, Wed, Fri: 10AM – 2PM</div>
+            <button class="doc-btn" onclick="goPage('appointment')">📅 Book Appointment</button>
+          </div>
+        </div>
+        <div class="doc-card fade-in">
+          <div class="doc-avatar" style="background:linear-gradient(135deg,#f0fdf4,#dcfce7)">👨‍⚕️</div>
+          <div class="doc-body">
+            <div class="doc-name">Dr. Ramesh Gupta</div>
+            <div class="doc-spec">Orthopedic Surgery</div>
+            <div class="doc-meta">
+              <span>🎓 MS Ortho, Fellowship (UK)</span>
+              <span>⏱️ 20 Years Experience</span>
+              <span>🏆 5000+ Joint Replacements</span>
+            </div>
+            <div class="doc-timing">Tue–Sat: 11AM – 3PM</div>
+            <button class="doc-btn" onclick="goPage('appointment')">📅 Book Appointment</button>
+          </div>
+        </div>
+        <div class="doc-card fade-in">
+          <div class="doc-avatar" style="background:linear-gradient(135deg,#fff7ed,#fed7aa)">👩‍⚕️</div>
+          <div class="doc-body">
+            <div class="doc-name">Dr. Anita Singh</div>
+            <div class="doc-spec">Pediatrics &amp; Neonatology</div>
+            <div class="doc-meta">
+              <span>🎓 MD Paediatrics, FRCPCH — London</span>
+              <span>⏱️ 16 Years Experience</span>
+              <span>🏆 Excellence in Neonatal Care</span>
+            </div>
+            <div class="doc-timing">Mon–Fri: 9AM – 12PM</div>
+            <button class="doc-btn" onclick="goPage('appointment')">📅 Book Appointment</button>
+          </div>
+        </div>
+        <div class="doc-card fade-in">
+          <div class="doc-avatar" style="background:linear-gradient(135deg,#fdf4ff,#f5d0fe)">👩‍⚕️</div>
+          <div class="doc-body">
+            <div class="doc-name">Dr. Meera Joshi</div>
+            <div class="doc-spec">Gynecology &amp; Obstetrics</div>
+            <div class="doc-meta">
+              <span>🎓 MS OBG, Fellowship Maternal Medicine</span>
+              <span>⏱️ 19 Years Experience</span>
+              <span>🏆 3000+ Successful Deliveries</span>
+            </div>
+            <div class="doc-timing">Mon–Sat: 8AM – 11AM</div>
+            <button class="doc-btn" onclick="goPage('appointment')">📅 Book Appointment</button>
+          </div>
+        </div>
+        <div class="doc-card fade-in">
+          <div class="doc-avatar" style="background:linear-gradient(135deg,#f0fdf4,#bbf7d0)">👨‍⚕️</div>
+          <div class="doc-body">
+            <div class="doc-name">Dr. Vikram Shah</div>
+            <div class="doc-spec">Internal Medicine &amp; Diabetology</div>
+            <div class="doc-meta">
+              <span>🎓 MD Medicine, MRCP — London</span>
+              <span>⏱️ 14 Years Experience</span>
+              <span>🏆 Certified Diabetologist RSSDI</span>
+            </div>
+            <div class="doc-timing">Mon–Sat: 5PM – 8PM</div>
+            <button class="doc-btn" onclick="goPage('appointment')">📅 Book Appointment</button>
+          </div>
+        </div>
+        <div class="doc-card fade-in">
+          <div class="doc-avatar" style="background:linear-gradient(135deg,#fef2f2,#fecaca)">👨‍⚕️</div>
+          <div class="doc-body">
+            <div class="doc-name">Dr. Ajay Verma</div>
+            <div class="doc-spec">Critical Care &amp; Emergency</div>
+            <div class="doc-meta">
+              <span>🎓 MD, DNB Critical Care — SGPGI</span>
+              <span>⏱️ 17 Years Experience</span>
+              <span>🏆 24/7 ICU Leadership</span>
+            </div>
+            <div class="doc-timing">On-call 24 / 7</div>
+            <button class="doc-btn" onclick="goPage('appointment')">📅 Book Appointment</button>
+          </div>
+        </div>
+        <div class="doc-card fade-in">
+          <div class="doc-avatar" style="background:linear-gradient(135deg,#f0f9ff,#bfdbfe)">👩‍⚕️</div>
+          <div class="doc-body">
+            <div class="doc-name">Dr. Ritu Saxena</div>
+            <div class="doc-spec">Pathology &amp; Lab Medicine</div>
+            <div class="doc-meta">
+              <span>🎓 MD Pathology — KEM Mumbai</span>
+              <span>⏱️ 12 Years Experience</span>
+              <span>🏆 NABL Accredited Lab Head</span>
+            </div>
+            <div class="doc-timing">Mon–Sat: 8AM – 6PM</div>
+            <button class="doc-btn" onclick="goPage('appointment')">📅 Book Appointment</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- /page-doctors -->
+
+
+<!-- ══════════════════════════════════════════════════════
+     PAGE: APPOINTMENT
+══════════════════════════════════════════════════════ -->
+<div class="page" id="page-appointment">
+  <div style="padding-top:68px;background:linear-gradient(135deg,var(--blue-light),var(--green-light));text-align:center">
+    <div style="max-width:700px;margin:0 auto;padding:60px 24px">
+      <div class="section-label">Schedule a Visit</div>
+      <h1 class="section-title" style="font-family:var(--font-head)">Book an Appointment</h1>
+      <p class="section-sub" style="margin:0 auto">Fill out the form below and our team will confirm your appointment within 2 hours via phone call.</p>
+    </div>
+  </div>
+  <section class="appt">
+    <div class="appt-inner">
+
+      <!-- SUCCESS MESSAGE -->
+      <div id="apptSuccess" class="success-box" style="display:none">
+        <div style="font-size:48px;margin-bottom:12px">✅</div>
+        <h3>Appointment Booked Successfully!</h3>
+        <p>Thank you! Our team will call you within 2 hours to confirm your appointment.<br>Your Reference ID: <strong id="apptRef" style="color:var(--green-dark)"></strong></p>
+        <button class="btn-primary" style="margin-top:20px" onclick="resetApptForm()">📅 Book Another Appointment</button>
+      </div>
+
+      <!-- APPOINTMENT FORM -->
+      <form class="appt-form" id="apptForm" onsubmit="submitAppt(event)">
+        <h3 style="font-family:var(--font-head);font-size:24px;margin-bottom:24px;color:var(--text)">Patient Information</h3>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Patient Name *</label>
+            <input type="text" id="f-name" placeholder="Enter full name">
+            <span class="error-msg" id="err-name"></span>
+          </div>
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input type="tel" id="f-phone" placeholder="+91 98765 43210">
+            <span class="error-msg" id="err-phone"></span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="f-email" placeholder="patient@email.com">
+          </div>
+          <div class="form-group">
+            <label>Patient Age</label>
+            <input type="number" id="f-age" placeholder="Age in years" min="0" max="120">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Department *</label>
+            <select id="f-dept">
+              <option value="">— Select Department —</option>
+              <option>Cardiology</option>
+              <option>Neurology</option>
+              <option>Orthopedics</option>
+              <option>Pediatrics</option>
+              <option>Gynecology</option>
+              <option>General Medicine</option>
+              <option>ICU &amp; Emergency</option>
+              <option>Diagnostic Lab</option>
+              <option>Radiology</option>
+              <option>Pulmonology</option>
+              <option>Oncology</option>
+              <option>Ophthalmology</option>
+            </select>
+            <span class="error-msg" id="err-dept"></span>
+          </div>
+          <div class="form-group">
+            <label>Preferred Doctor</label>
+            <select id="f-doctor">
+              <option value="">— Any Available Doctor —</option>
+              <option>Dr. Suresh Agarwal – Cardiology</option>
+              <option>Dr. Priya Nair – Neurology</option>
+              <option>Dr. Ramesh Gupta – Orthopedics</option>
+              <option>Dr. Anita Singh – Pediatrics</option>
+              <option>Dr. Meera Joshi – Gynecology</option>
+              <option>Dr. Vikram Shah – General Medicine</option>
+              <option>Dr. Ajay Verma – Critical Care</option>
+              <option>Dr. Ritu Saxena – Pathology</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Preferred Date *</label>
+            <input type="date" id="f-date">
+            <span class="error-msg" id="err-date"></span>
+          </div>
+          <div class="form-group">
+            <label>Preferred Time Slot *</label>
+            <select id="f-time">
+              <option value="">— Select Time —</option>
+              <option>8:00 AM – 9:00 AM</option>
+              <option>9:00 AM – 10:00 AM</option>
+              <option>10:00 AM – 11:00 AM</option>
+              <option>11:00 AM – 12:00 PM</option>
+              <option>12:00 PM – 1:00 PM</option>
+              <option>2:00 PM – 3:00 PM</option>
+              <option>3:00 PM – 4:00 PM</option>
+              <option>4:00 PM – 5:00 PM</option>
+              <option>5:00 PM – 6:00 PM</option>
+              <option>6:00 PM – 7:00 PM</option>
+            </select>
+            <span class="error-msg" id="err-time"></span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Symptoms / Message</label>
+          <textarea id="f-msg" placeholder="Briefly describe your symptoms or reason for the visit..."></textarea>
+        </div>
+
+        <div style="background:var(--blue-light);border-radius:10px;padding:14px 16px;margin-bottom:20px;font-size:13px;color:var(--blue-dark)">
+          ℹ️ Our team will confirm your appointment within 2 hours. For emergencies call <strong>+91 1800-MEDICARE</strong> immediately.
+        </div>
+
+        <button type="submit" class="btn-primary" style="width:100%;justify-content:center;font-size:16px;padding:16px">
+          📅 Confirm Appointment
+        </button>
+      </form>
+
+      <!-- APPOINTMENT HISTORY -->
+      <div id="apptList" style="margin-top:40px"></div>
+
+    </div>
+  </section>
+</div><!-- /page-appointment -->
+
+
+<!-- ══════════════════════════════════════════════════════
+     PAGE: FACILITIES
+══════════════════════════════════════════════════════ -->
+<div class="page" id="page-facilities">
+  <div style="padding-top:68px;background:linear-gradient(135deg,var(--blue-light),var(--green-light));text-align:center">
+    <div style="max-width:700px;margin:0 auto;padding:60px 24px">
+      <div class="section-label">Hospital Amenities</div>
+      <h1 class="section-title" style="font-family:var(--font-head)">Our Facilities</h1>
+      <p class="section-sub" style="margin:0 auto">World-class infrastructure and patient-centric amenities designed for your comfort, safety, and rapid recovery.</p>
+    </div>
+  </div>
+
+  <section class="facilities" style="background:#fff;padding-top:60px">
+    <div class="facilities-inner">
+      <div class="fac-grid">
+        <div class="fac-card fade-in"><div class="fac-icon">🏥</div><h3>ICU / MICU / SICU</h3><p>80 ICU beds with 24/7 intensivist coverage, ventilators, hemodynamic monitoring, dialysis, and ECMO support.</p></div>
+        <div class="fac-card fade-in"><div class="fac-icon">💊</div><h3>24/7 In-House Pharmacy</h3><p>Fully stocked pharmacy with 5000+ medicines. Generic alternatives available. Home delivery for chronic medication patients.</p></div>
+        <div class="fac-card fade-in"><div class="fac-icon">🚑</div><h3>Ambulance Fleet</h3><p>8 ALS-equipped ambulances with trained paramedics and GPS tracking. Average city response time under 12 minutes — free for emergency admissions.</p></div>
+        <div class="fac-card fade-in"><div class="fac-icon">⚕️</div><h3>Operation Theaters</h3><p>12 modular OTs including 2 cardiac theaters, 1 neuro-OT, a robotic surgery suite, and laminar flow systems for sterile environments.</p></div>
+        <div class="fac-card fade-in"><div class="fac-icon">🔬</div><h3>Diagnostic Laboratory</h3><p>NABL-accredited lab with 2000+ tests, automated analyzers, same-day / next-day reports, and convenient home sample collection.</p></div>
+        <div class="fac-card fade-in"><div class="fac-icon">🧲</div><h3>MRI &amp; CT Scan</h3><p>3 Tesla MRI, 128-slice CT scanner, PET-CT, DEXA scan — all with AI-assisted diagnostic reporting and same-day results.</p></div>
+        <div class="fac-card fade-in"><div class="fac-icon">🛏️</div><h3>Private Rooms</h3><p>200 private and semi-private rooms with AC, LCD TV, high-speed Wi-Fi, patient lounger, and dedicated 24/7 nursing care.</p></div>
+        <div class="fac-card fade-in"><div class="fac-icon">🍽️</div><h3>Cafeteria &amp; Patient Diet</h3><p>Multi-cuisine cafeteria open for visitors and attendants. HACCP-certified patient diet kitchen with doctor-prescribed therapeutic meal plans.</p></div>
+        <div class="fac-card fade-in"><div class="fac-icon">🩻</div><h3>Physiotherapy &amp; Rehab</h3><p>State-of-the-art rehabilitation center with hydrotherapy pool, TENS, ultrasound therapy, and customized post-surgical recovery programs.</p></div>
+        <div class="fac-card fade-in"><div class="fac-icon">🅿️</div><h3>Ample Parking</h3><p>Free parking for 300+ vehicles with dedicated disabled-access bays, EV charging stations, and complimentary valet service.</p></div>
+        <div class="fac-card fade-in"><div class="fac-icon">📡</div><h3>Telemedicine</h3><p>Online video consultations with our specialists from the comfort of home. Available for follow-ups, chronic disease management, and second opinions.</p></div>
+        <div class="fac-card fade-in"><div class="fac-icon">💳</div><h3>Cashless Insurance</h3><p>Empanelled with 200+ TPAs and insurance providers. Dedicated insurance desk for smooth, hassle-free pre-authorization and claim processing.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats-section" style="background:var(--off-white)">
+    <div class="stats-inner">
+      <div style="text-align:center;margin-bottom:0">
+        <div class="section-label">Our Numbers</div>
+        <h2 class="section-title">MediCare By The Numbers</h2>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><span class="stat-num counter" data-target="15000" data-suffix="K+">0</span><div class="stat-label">Patients Treated</div></div>
+        <div class="stat-card"><span class="stat-num counter" data-target="8500" data-suffix="K+">0</span><div class="stat-label">Surgeries Performed</div></div>
+        <div class="stat-card"><span class="stat-num counter" data-target="120" data-suffix="+">0</span><div class="stat-label">Expert Doctors</div></div>
+        <div class="stat-card"><span class="stat-num counter" data-target="98" data-suffix="%">0</span><div class="stat-label">Patient Satisfaction</div></div>
+      </div>
+    </div>
+  </section>
+</div><!-- /page-facilities -->
+
+
+<!-- ══════════════════════════════════════════════════════
+     PAGE: CONTACT
+══════════════════════════════════════════════════════ -->
+<div class="page" id="page-contact">
+  <div style="padding-top:68px;background:linear-gradient(135deg,var(--blue-light),var(--green-light));text-align:center">
+    <div style="max-width:700px;margin:0 auto;padding:60px 24px">
+      <div class="section-label">Get In Touch</div>
+      <h1 class="section-title" style="font-family:var(--font-head)">Contact Us</h1>
+      <p class="section-sub" style="margin:0 auto">We are here 24/7. Reach us for appointments, emergencies, directions, or any queries about our services.</p>
+    </div>
+  </div>
+
+  <section class="contact">
+    <div class="contact-inner">
+
+      <!-- LEFT: Contact Info -->
+      <div>
+        <h2 style="font-family:var(--font-head);font-size:32px;margin-bottom:28px">How to Reach Us</h2>
+
+        <div class="contact-item">
+          <div class="contact-icon red" style="color:#ef4444">🚨</div>
+          <div>
+            <div class="contact-label">Emergency Helpline — 24/7</div>
+            <div class="contact-value" style="color:#ef4444;font-size:22px;font-weight:700">+91 1800-MEDICARE</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon blue">📞</div>
+          <div>
+            <div class="contact-label">General Enquiries</div>
+            <div class="contact-value">+91 99999-12345</div>
+            <div class="contact-value">+91 98888-67890</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon green">📧</div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-value">info@medicare-hospital.in</div>
+            <div class="contact-value">appointments@medicare-hospital.in</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon blue">📍</div>
+          <div>
+            <div class="contact-label">Hospital Address</div>
+            <div class="contact-value">MediCare Hospital, NH-48, Near Civil Lines,<br>Sri Madhopur, Rajasthan — 332715, India</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon green">🕐</div>
+          <div>
+            <div class="contact-label">OPD Timings</div>
+            <div class="contact-value">Mon – Sat: 8:00 AM – 8:00 PM</div>
+            <div class="contact-value" style="font-size:13px;color:var(--green)">Emergency: 24 / 7 / 365</div>
+          </div>
+        </div>
+
+        <!-- Social Links -->
+        <div class="social-links">
+          <div class="social-btn" title="Facebook">📘</div>
+          <div class="social-btn" title="Twitter / X">🐦</div>
+          <div class="social-btn" title="Instagram">📸</div>
+          <div class="social-btn" title="YouTube">▶️</div>
+          <div class="social-btn" title="WhatsApp">💬</div>
+        </div>
+
+        <!-- Map Placeholder -->
+        <div class="map-placeholder">
+          <div style="font-size:36px">🗺️</div>
+          <div style="font-size:15px;font-weight:600;color:var(--blue-dark)">Sri Madhopur, Rajasthan</div>
+          <div style="font-size:13px;color:var(--muted)">NH-48, Near Civil Lines — 332715</div>
+          <a href="https://maps.google.com?q=Sri+Madhopur+Rajasthan" target="_blank" style="margin-top:8px;background:var(--blue);color:#fff;padding:9px 18px;border-radius:8px;font-size:13px;font-weight:600;display:inline-block">
+            Open in Google Maps ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- RIGHT: Contact Form + FAQ -->
+      <div>
+        <h2 style="font-family:var(--font-head);font-size:28px;margin-bottom:24px">Send Us a Message</h2>
+
+        <div id="contactSuccess" class="success-box" style="display:none">
+          <div style="font-size:40px;margin-bottom:12px">✉️</div>
+          <h3>Message Sent!</h3>
+          <p>Thank you for reaching out. We will get back to you within 24 hours.</p>
+          <button class="btn-primary" style="margin-top:16px" onclick="resetContactForm()">Send Another Message</button>
+        </div>
+
+        <form id="contactForm" onsubmit="submitContact(event)" style="display:flex;flex-direction:column;gap:16px">
+          <div class="form-group" style="margin:0"><label>Your Name *</label><input type="text" id="c-name" placeholder="Full name" required></div>
+          <div class="form-group" style="margin:0"><label>Phone Number *</label><input type="tel" id="c-phone" placeholder="+91 98765 43210" required></div>
+          <div class="form-group" style="margin:0"><label>Email Address</label><input type="email" id="c-email" placeholder="your@email.com"></div>
+          <div class="form-group" style="margin:0"><label>Subject</label><input type="text" id="c-subject" placeholder="How can we help you?"></div>
+          <div class="form-group" style="margin:0"><label>Message *</label><textarea id="c-msg" style="height:120px" placeholder="Write your message here..." required></textarea></div>
+          <button type="submit" class="btn-primary" style="justify-content:center;padding:14px;font-size:15px">Send Message →</button>
+        </form>
+
+        <!-- FAQ -->
+        <div style="margin-top:40px">
+          <h3 style="font-family:var(--font-head);font-size:22px;margin-bottom:4px">Frequently Asked Questions</h3>
+          <div class="faq-list">
+            <div class="faq-item">
+              <button class="faq-q" onclick="toggleFaq(this)">Do you accept health insurance? <span class="faq-arrow">▼</span></button>
+              <div class="faq-a">Yes! We are empanelled with 200+ insurance providers and TPAs. Cashless treatment is available for eligible policies. Please carry your insurance card at the time of visit. Our dedicated insurance desk will guide you through the process.</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" onclick="toggleFaq(this)">How do I book an appointment? <span class="faq-arrow">▼</span></button>
+              <div class="faq-a">You can book an appointment online through our website, call us at +91 99999-12345, WhatsApp us, or simply walk in to our OPD desk directly. Online bookings are confirmed within 2 hours via phone call.</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" onclick="toggleFaq(this)">Is the emergency department open 24/7? <span class="faq-arrow">▼</span></button>
+              <div class="faq-a">Absolutely. Our Emergency and Trauma Center is fully operational 24 hours a day, 7 days a week, 365 days a year, with emergency physicians, on-call specialists, and all critical equipment always ready. Call 1800-MEDICARE for the ambulance.</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" onclick="toggleFaq(this)">Do you provide ambulance service? <span class="faq-arrow">▼</span></button>
+              <div class="faq-a">Yes, we have 8 Advanced Life Support ambulances available 24/7. Call +91 99999-12345. The average arrival time in Sri Madhopur city is under 12 minutes. Ambulance service is free for emergency admissions to the hospital.</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" onclick="toggleFaq(this)">What documents should I bring for admission? <span class="faq-arrow">▼</span></button>
+              <div class="faq-a">Please bring: Aadhar card or any government-issued photo ID, previous medical records and test reports, insurance card (if applicable), and a doctor's referral letter if you have one. For emergencies, documents can be submitted after stabilization.</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" onclick="toggleFaq(this)">Do you offer telemedicine consultations? <span class="faq-arrow">▼</span></button>
+              <div class="faq-a">Yes! We offer video consultations with our specialists for follow-ups, second opinions, and chronic disease management. Book a telemedicine appointment through our website or call +91 99999-12345 and our team will set it up for you.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div><!-- /page-contact -->
+
+
+<!-- ══════════════════════════════════════
+     FOOTER
+══════════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="color:#fff;margin-bottom:14px;cursor:pointer" onclick="goPage('home')">
+          <div class="logo-mark">M</div>MediCare Hospital
+        </div>
+        <p class="footer-desc">MediCare Multi-Speciality Hospital — Your trusted healthcare partner in Rajasthan since 2004. Serving with compassion, innovation, and clinical excellence across 25 medical specialities.</p>
+        <div class="footer-emerg">
+          <p>🚨 Emergency Helpline — Available 24/7/365</p>
+          <strong>+91 1800-MEDICARE</strong>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:16px">
+          <div class="social-btn" style="background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.1);color:#fff">📘</div>
+          <div class="social-btn" style="background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.1);color:#fff">🐦</div>
+          <div class="social-btn" style="background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.1);color:#fff">📸</div>
+          <div class="social-btn" style="background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.1);color:#fff">💬</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a onclick="goPage('home')">Home</a>
+        <a onclick="goPage('about')">About Us</a>
+        <a onclick="goPage('departments')">Departments</a>
+        <a onclick="goPage('doctors')">Our Doctors</a>
+        <a onclick="goPage('facilities')">Facilities</a>
+        <a onclick="goPage('appointment')">Book Appointment</a>
+        <a onclick="goPage('contact')">Contact Us</a>
+      </div>
+      <div class="footer-col">
+        <h4>Departments</h4>
+        <a onclick="goPage('departments')">Cardiology</a>
+        <a onclick="goPage('departments')">Neurology</a>
+        <a onclick="goPage('departments')">Orthopedics</a>
+        <a onclick="goPage('departments')">Pediatrics</a>
+        <a onclick="goPage('departments')">Gynecology</a>
+        <a onclick="goPage('departments')">Oncology</a>
+        <a onclick="goPage('departments')">ICU &amp; Emergency</a>
+        <a onclick="goPage('departments')">Diagnostic Lab</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a>📍 NH-48, Sri Madhopur, Rajasthan 332715</a>
+        <a>📞 +91 99999-12345</a>
+        <a>📞 +91 98888-67890</a>
+        <a>📧 info@medicare-hospital.in</a>
+        <a>🚑 Ambulance: +91 99999-12345</a>
+        <a>🕐 OPD: Mon–Sat 8AM–8PM</a>
+        <a>🏥 Emergency: 24 / 7</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 MediCare Multi-Speciality Hospital. All rights reserved.</span>
+      <span>NABH Accredited &nbsp;|&nbsp; JCI Certified &nbsp;|&nbsp; ISO 9001:2015</span>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ══════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════ -->
+<script>
+// ─── PAGE NAVIGATION ─────────────────────────────────────────────────────────
+const PAGES = ['home','about','departments','doctors','appointment','facilities','contact'];
+
+function goPage(name) {
+  // Hide all pages, remove active from nav links
+  PAGES.forEach(p => {
+    const pg = document.getElementById('page-' + p);
+    if (pg) pg.classList.remove('active');
+    const nl = document.getElementById('nav-' + p);
+    if (nl) nl.classList.remove('active');
+    const ml = document.getElementById('mob-' + p);
+    if (ml) ml.classList.remove('active');
+  });
+  // Show target page + mark nav active
+  const target = document.getElementById('page-' + name);
+  if (target) { target.classList.add('active'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  const navEl = document.getElementById('nav-' + name);
+  if (navEl) navEl.classList.add('active');
+  const mobEl = document.getElementById('mob-' + name);
+  if (mobEl) mobEl.classList.add('active');
+  // Trigger animations for the new page
+  setTimeout(() => {
+    observeFadeIns();
+    runCounters();
+  }, 100);
+  // Render appointment list if on appointment page
+  if (name === 'appointment') renderApptList();
+}
+
+// ─── LOADING SCREEN ───────────────────────────────────────────────────────────
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('done');
+    observeFadeIns();
+    runCounters();
+    startTestiAuto();
+  }, 1800);
+});
+
+// ─── STICKY NAV ───────────────────────────────────────────────────────────────
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 20);
+});
+
+// ─── MOBILE MENU ──────────────────────────────────────────────────────────────
+function toggleMobile() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// ─── DARK MODE ────────────────────────────────────────────────────────────────
+let isDark = false;
+function toggleDark() {
+  isDark = !isDark;
+  document.body.classList.toggle('dark', isDark);
+  document.getElementById('darkBtn').textContent = isDark ? '☀️' : '🌙';
+}
+
+// ─── SEARCH ───────────────────────────────────────────────────────────────────
+const SEARCH_INDEX = [
+  { title: 'Cardiology Department',            page: 'departments', desc: 'Heart care, angioplasty, bypass surgery' },
+  { title: 'Neurology Department',             page: 'departments', desc: 'Brain & nervous system care' },
+  { title: 'Orthopedics Department',           page: 'departments', desc: 'Joint replacement, spine surgery' },
+  { title: 'Pediatrics Department',            page: 'departments', desc: 'Child health & neonatal care' },
+  { title: 'Gynecology Department',            page: 'departments', desc: "Women's health & maternity" },
+  { title: 'ICU & Emergency',                  page: 'departments', desc: '24/7 critical care & trauma' },
+  { title: 'Diagnostic Lab',                   page: 'departments', desc: 'NABL-accredited 2000+ tests' },
+  { title: 'Radiology & Imaging',              page: 'departments', desc: 'MRI, CT scan, PET-CT' },
+  { title: 'Dr. Suresh Agarwal – Cardiology',  page: 'doctors',     desc: '22 years experience' },
+  { title: 'Dr. Priya Nair – Neurology',       page: 'doctors',     desc: '18 years experience' },
+  { title: 'Dr. Ramesh Gupta – Orthopedics',   page: 'doctors',     desc: '20 years experience' },
+  { title: 'Dr. Anita Singh – Pediatrics',     page: 'doctors',     desc: '16 years experience' },
+  { title: 'Dr. Meera Joshi – Gynecology',     page: 'doctors',     desc: '19 years experience' },
+  { title: 'Dr. Vikram Shah – General Medicine', page:'doctors',    desc: '14 years experience' },
+  { title: 'Book Appointment',                 page: 'appointment', desc: 'Schedule a consultation online' },
+  { title: 'Contact Us',                       page: 'contact',     desc: 'Phone, address, directions' },
+  { title: 'Ambulance Service',                page: 'facilities',  desc: '24/7 ALS ambulances available' },
+  { title: 'MRI & CT Scan',                    page: 'facilities',  desc: '3T MRI, 128-slice CT scanner' },
+  { title: 'ICU Facilities',                   page: 'facilities',  desc: '80 beds, ventilators, ECMO' },
+  { title: 'About MediCare Hospital',          page: 'about',       desc: 'History, mission, vision' },
+  { title: 'Cashless Insurance',               page: 'facilities',  desc: '200+ insurance providers' },
+  { title: 'Telemedicine',                     page: 'facilities',  desc: 'Online video consultations' },
+];
+
+function toggleSearch() {
+  const overlay = document.getElementById('searchOverlay');
+  overlay.classList.toggle('open');
+  if (overlay.classList.contains('open')) {
+    document.getElementById('searchInput').value = '';
+    document.getElementById('searchResults').innerHTML = '';
+    setTimeout(() => document.getElementById('searchInput').focus(), 60);
+  }
+}
+
+function closeSearch(e) {
+  if (e.target === document.getElementById('searchOverlay')) toggleSearch();
+}
+
+function doSearch(q) {
+  const results = document.getElementById('searchResults');
+  if (!q.trim()) { results.innerHTML = ''; return; }
+  const hits = SEARCH_INDEX.filter(x =>
+    x.title.toLowerCase().includes(q.toLowerCase()) ||
+    x.desc.toLowerCase().includes(q.toLowerCase())
+  ).slice(0, 6);
+  results.innerHTML = hits.length
+    ? hits.map(h => `<div class="search-result-item" onclick="goPage('${h.page}');toggleSearch()">
+        <strong>${h.title}</strong>
+        <span style="font-size:12px;color:var(--muted);margin-left:8px">${h.desc}</span>
+      </div>`).join('')
+    : '<div style="font-size:14px;color:var(--muted);padding:10px 0">No results found for "<em>' + q + '</em>"</div>';
+}
+
+// ─── SCROLL-REVEAL ANIMATIONS ─────────────────────────────────────────────────
+function observeFadeIns() {
+  const els = document.querySelectorAll('.page.active .fade-in:not(.visible)');
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    els.forEach(el => obs.observe(el));
+  } else {
+    els.forEach(el => el.classList.add('visible'));
+  }
+}
+
+// ─── ANIMATED COUNTERS ────────────────────────────────────────────────────────
+const countersRan = new WeakSet();
+
+function runCounters() {
+  document.querySelectorAll('.page.active .counter').forEach(el => {
+    if (countersRan.has(el)) return;
+    countersRan.add(el);
+    const target = parseInt(el.dataset.target, 10);
+    const suffix = el.dataset.suffix || '+';
+    let current = 0;
+    const steps = 60;
+    const step = Math.ceil(target / steps);
+    const interval = setInterval(() => {
+      current = Math.min(current + step, target);
+      // Format large numbers as K
+      if (suffix === 'K+' && target >= 1000) {
+        el.textContent = (current / 1000).toFixed(1) + 'K+';
+      } else {
+        el.textContent = current + suffix;
+      }
+      if (current >= target) clearInterval(interval);
+    }, 25);
+  });
+}
+
+// ─── TESTIMONIALS SLIDER ──────────────────────────────────────────────────────
+let testiIdx = 0;
+
+function setTesti(idx) {
+  document.querySelectorAll('.testi-card').forEach((c, i) => c.classList.toggle('active', i === idx));
+  document.querySelectorAll('.testi-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
+  testiIdx = idx;
+}
+
+function startTestiAuto() {
+  setInterval(() => { setTesti((testiIdx + 1) % 3); }, 5000);
+}
+
+// ─── FAQ ACCORDION ────────────────────────────────────────────────────────────
+function toggleFaq(btn) {
+  const item = btn.parentElement;
+  // Close others in the same list
+  const siblings = item.parentElement.querySelectorAll('.faq-item');
+  siblings.forEach(s => { if (s !== item) s.classList.remove('open'); });
+  item.classList.toggle('open');
+}
+
+// ─── APPOINTMENT FORM ─────────────────────────────────────────────────────────
+function submitAppt(e) {
+  e.preventDefault();
+  let valid = true;
+
+  // Clear previous errors
+  ['name','phone','dept','date','time'].forEach(f => {
+    document.getElementById('err-' + f).textContent = '';
+    document.getElementById('f-' + f).classList.remove('error');
+  });
+
+  // Validate required fields
+  const validate = (id, errId, msg) => {
+    const el = document.getElementById(id);
+    if (!el.value.trim()) {
+      document.getElementById(errId).textContent = msg;
+      el.classList.add('error');
+      valid = false;
+    }
+  };
+
+  validate('f-name',  'err-name',  'Please enter the patient name');
+  validate('f-phone', 'err-phone', 'Please enter a phone number');
+  validate('f-dept',  'err-dept',  'Please select a department');
+  validate('f-date',  'err-date',  'Please select a preferred date');
+  validate('f-time',  'err-time',  'Please select a time slot');
+
+  if (!valid) return;
+
+  // Build appointment object
+  const appt = {
+    id:     'MC-' + Date.now().toString().slice(-6),
+    name:   document.getElementById('f-name').value.trim(),
+    phone:  document.getElementById('f-phone').value.trim(),
+    email:  document.getElementById('f-email').value.trim(),
+    age:    document.getElementById('f-age').value.trim(),
+    dept:   document.getElementById('f-dept').value,
+    doctor: document.getElementById('f-doctor').value,
+    date:   document.getElementById('f-date').value,
+    time:   document.getElementById('f-time').value,
+    msg:    document.getElementById('f-msg').value.trim(),
+    booked: new Date().toLocaleString('en-IN')
+  };
+
+  // Store in localStorage
+  const stored = JSON.parse(localStorage.getItem('mc_appointments') || '[]');
+  stored.unshift(appt); // newest first
+  localStorage.setItem('mc_appointments', JSON.stringify(stored));
+
+  // Show success
+  document.getElementById('apptRef').textContent = appt.id;
+  document.getElementById('apptForm').style.display = 'none';
+  document.getElementById('apptSuccess').style.display = 'block';
+  renderApptList();
+}
+
+function resetApptForm() {
+  document.getElementById('apptForm').reset();
+  document.getElementById('apptForm').style.display = 'block';
+  document.getElementById('apptSuccess').style.display = 'none';
+}
+
+function renderApptList() {
+  const stored = JSON.parse(localStorage.getItem('mc_appointments') || '[]');
+  const el = document.getElementById('apptList');
+  if (!stored.length) { el.innerHTML = ''; return; }
+  el.innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px">
+      <h3 style="font-family:var(--font-head);font-size:20px">📋 Your Appointments (${stored.length})</h3>
+      <button onclick="clearAppts()" style="background:none;border:1px solid #fca5a5;color:#ef4444;padding:6px 14px;border-radius:8px;font-size:12px;cursor:pointer;font-family:var(--font-body)">Clear All</button>
+    </div>
+    ${stored.slice(0, 5).map(a => `
+      <div style="background:var(--off-white);border-radius:12px;padding:16px 20px;margin-bottom:12px;border:1px solid var(--border)">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+          <div>
+            <strong style="font-size:15px">${a.name}</strong>
+            <span style="font-size:12px;color:var(--muted);margin-left:8px">${a.id}</span>
+          </div>
+          <span style="background:var(--green-light);color:var(--green-dark);font-size:12px;font-weight:600;padding:4px 12px;border-radius:100px">✓ Confirmed</span>
+        </div>
+        <div style="font-size:13px;color:var(--muted);display:flex;gap:16px;flex-wrap:wrap">
+          <span>🏥 ${a.dept}</span>
+          <span>📅 ${a.date}</span>
+          <span>🕐 ${a.time}</span>
+          <span>📞 ${a.phone}</span>
+          ${a.doctor ? '<span>👨‍⚕️ ' + a.doctor.split('–')[0].trim() + '</span>' : ''}
+        </div>
+        <div style="font-size:11px;color:var(--muted);margin-top:6px">Booked on: ${a.booked}</div>
+      </div>
+    `).join('')}
+    ${stored.length > 5 ? `<p style="font-size:13px;color:var(--muted);text-align:center">Showing 5 of ${stored.length} appointments</p>` : ''}
+  `;
+}
+
+function clearAppts() {
+  if (confirm('Clear all stored appointments?')) {
+    localStorage.removeItem('mc_appointments');
+    renderApptList();
+  }
+}
+
+// ─── CONTACT FORM ─────────────────────────────────────────────────────────────
+function submitContact(e) {
+  e.preventDefault();
+  document.getElementById('contactForm').style.display = 'none';
+  document.getElementById('contactSuccess').style.display = 'block';
+}
+
+function resetContactForm() {
+  document.getElementById('contactForm').reset();
+  document.getElementById('contactForm').style.display = 'flex';
+  document.getElementById('contactSuccess').style.display = 'none';
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  // Set minimum date for appointment booking to today
+  const today = new Date().toISOString().split('T')[0];
+  const dateInput = document.getElementById('f-date');
+  if (dateInput) dateInput.min = today;
+  // Show existing appointments if any
+  renderApptList();
+});
+</script>
+</body>
+</html>
+HTMLEOF
+echo "File created: $(wc -c < /mnt/user-data/outputs/medicare_hospital.html) bytes"
